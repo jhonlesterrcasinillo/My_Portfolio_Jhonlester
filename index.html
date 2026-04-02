@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lester's Portfolio - BSIT Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Lester's Portfolio</h1>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="profile-picture-container">
+                    <img id="profileImg" src="Lester_Picture.jpg" alt="Lester's Profile Picture" class="profile-picture">
+                </div>
+            </div>
+            <div class="hero-right">
+                <h1 class="hero-title">Hello I'm Jhon Lester</h1>
+                <p class="hero-subtitle">BSIT Student | Web Developer in Progress</p>
+                <p class="hero-description">
+                    Passionate about learning web technologies and building amazing digital experiences.
+                </p>
+                <a href="#about" class="cta-button">Learn More About Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Profile Picture -->
+    <div id="profileModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm a dedicated BSIT (Bachelor of Science in Information Technology) student 
+                        passionate about web development and programming. I'm continuously learning and 
+                        growing my skills in various technologies and frameworks.
+                    </p>
+                    <p>
+                        My journey in tech started with the fundamentals and has expanded into solving 
+                        real-world problems. I believe in continuous learning and staying updated with 
+                        the latest technologies in the industry.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">📝</div>
+                    <h3>HTML <span class="skill-percentage">90%</span></h3>
+                    <p>Creating semantic and structured web pages</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS <span class="skill-percentage">85%</span></h3>
+                    <p>Designing beautiful and responsive layouts</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>C Language <span class="skill-percentage">80%</span></h3>
+                    <p>Understanding core programming concepts</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">☕</div>
+                    <h3>Java <span class="skill-percentage">75%</span></h3>
+                    <p>Object-oriented programming and development</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>Blazor <span class="skill-percentage">70%</span></h3>
+                    <p>Building interactive web applications with C#</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 70%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Web Development <span class="skill-percentage">82%</span></h3>
+                    <p>End-to-end web development solutions</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 82%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-container">
+                <div class="education-card">
+                    <div class="education-header">
+                        <h3>Bachelor of Science in Information Technology (BSIT)</h3>
+                        <span class="education-status">In Progress</span>
+                    </div>
+                    <p class="education-college">Your College Name</p>
+                    <div class="courses">
+                        <h4>Core Courses & Learning Areas:</h4>
+                        <ul class="course-list">
+                            <li>
+                                <strong>HTML:</strong> Web page structure, semantic markup, 
+                                accessibility standards
+                            </li>
+                            <li>
+                                <strong>CSS:</strong> Styling, responsive design, flexbox, 
+                                grid layouts, animations
+                            </li>
+                            <li>
+                                <strong>C Language:</strong> Pointers, data structures, 
+                                algorithms, memory management
+                            </li>
+                            <li>
+                                <strong>Java:</strong> OOP principles, inheritance, polymorphism, 
+                                exception handling, collections
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <p>I'd love to hear from you! Feel free to reach out for any opportunities or just to say hello.</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">Email:</span>
+                        <a href="mailto:jhon lester Casinillo">jhonlesterrcasinillo@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Phone:</span>
+                        <a href="tel:+1234567890">+63 992 440 467</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Follow Me:</span>
+                        <div class="social-links">
+                            <a href="#" class="social-link">GitHub</a>
+                            <a href="#" class="social-link">LinkedIn</a>
+                            <a href="#" class="social-link">Twitter</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Lester's Portfolio. All rights reserved.</p>
+            <p>Building the future, one line of code at a time.</p>
+        </div>
+    </footer>
+
+    <!-- Blazor Script for Profile Picture Interactivity -->
+    <script>
+        // Simple Blazor-inspired interactivity for profile picture
+        const profileImg = document.getElementById('profileImg');
+
+        // Modal functionality
+        const modal = document.getElementById('profileModal');
+        const modalImg = document.getElementById('modalImg');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        profileImg.onclick = function() {
+            modal.style.display = "block";
+            modalImg.src = this.src;
+        }
+
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        modal.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-card, .education-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

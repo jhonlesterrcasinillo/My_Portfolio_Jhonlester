@@ -1,0 +1,248 @@
+@page "/"
+@* Blazor Component for Profile Picture with Interactive Effects *@
+
+<div class="blazor-profile-container">
+    <div class="profile-wrapper">
+        <img src="Lester_Picture.jpg" alt="Lester's Profile" class="profile-image" />
+        <div class="blazor-badge">✨ Blazor Powered ✨</div>
+    </div>
+
+    <div class="profile-info">
+        <h2>Hi, I'm Lester</h2>
+        <p class="subtitle">BSIT Student | Aspiring Web Developer</p>
+    </div>
+    d
+    <div class="interactive-section">
+        <h3>Current Learning Journey</h3>
+        <div class="skills-showcase">
+            @foreach (var skill in Skills)
+            {
+                <div class="skill-badge @(selectedSkill == skill.Name ? "active" : "")"
+                     @onclick="() => SelectSkill(skill.Name)">
+                    <span class="skill-icon">@skill.Icon</span>
+                    <span>@skill.Name</span>
+                    <span class="skill-level-badge">@skill.Level%</span>
+                </div>
+            }
+        </div>
+
+        @if (selectedSkill != null)
+        {
+            <div class="skill-details">
+                <h4>@selectedSkill</h4>
+                <p>@GetSkillDescription(selectedSkill)</p>
+                <div class="proficiency">
+                    <span>Proficiency Level: @GetProficiency(selectedSkill)</span>
+                    <div class="proficiency-bar">
+                        <div class="proficiency-fill" style="width: @GetProficiencyPercent(selectedSkill)%"></div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private string selectedSkill = "HTML";
+
+    private List<SkillItem> Skills = new()
+    {
+        new SkillItem { Name = "HTML", Icon = "📝", Level = 90 },
+        new SkillItem { Name = "CSS", Icon = "🎨", Level = 85 },
+        new SkillItem { Name = "C Language", Icon = "⚙️", Level = 80 },
+        new SkillItem { Name = "Java", Icon = "☕", Level = 75 },
+        new SkillItem { Name = "Blazor", Icon = "⚡", Level = 70 }
+    };
+
+    private void SelectSkill(string skillName)
+    {
+        selectedSkill = skillName;
+    }
+
+    private string GetSkillDescription(string skill) => skill switch
+    {
+        "HTML" => "Learning semantic markup and creating well-structured web pages with proper accessibility standards.",
+        "CSS" => "Mastering styling, responsive design, flexbox, grid layouts, and beautiful animations.",
+        "C Language" => "Understanding pointers, data structures, algorithms, and memory management for efficient programming.",
+        "Java" => "Exploring OOP principles, inheritance, polymorphism, exception handling, and collections framework.",
+        "Blazor" => "Building interactive web applications using C# and .NET instead of JavaScript.",
+        _ => "Keep learning and growing!"
+    };
+
+    private string GetProficiency(string skill) => skill switch
+    {
+        "HTML" => "Advanced",
+        "CSS" => "Advanced",
+        "C Language" => "Intermediate",
+        "Java" => "Intermediate",
+        "Blazor" => "Beginner",
+        _ => "Learning"
+    };
+
+    private int GetProficiencyPercent(string skill) => skill switch
+    {
+        "HTML" => 90,
+        "CSS" => 85,
+        "C Language" => 80,
+        "Java" => 75,
+        "Blazor" => 70,
+        _ => 0
+    };
+
+    public class SkillItem
+    {
+        public string Name { get; set; }
+        public string Icon { get; set; }
+        public int Level { get; set; }
+    }
+}
+
+<style>
+    .blazor-profile-container {
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .profile-wrapper {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 2rem;
+    }
+
+    .profile-image {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 4px solid #6366f1;
+        object-fit: cover;
+    }
+
+    .blazor-badge {
+        position: absolute;
+        bottom: -10px;
+        right: -10px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-info {
+        margin-bottom: 2rem;
+    }
+
+    .profile-info h2 {
+        color: #6366f1;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .interactive-section {
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: 10px;
+        margin-top: 2rem;
+    }
+
+    .interactive-section h3 {
+        color: #6366f1;
+        margin-bottom: 1.5rem;
+    }
+
+    .skills-showcase {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .skill-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+
+    .skill-badge:hover {
+        border-color: #6366f1;
+        color: #6366f1;
+    }
+
+    .skill-badge.active {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        border-color: #6366f1;
+    }
+
+    .skill-icon {
+        font-size: 1.25rem;
+    }
+
+    .skill-level-badge {
+        font-size: 0.75rem;
+        background: rgba(99, 102, 241, 0.2);
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-weight: bold;
+        color: #6366f1;
+    }
+
+    .skill-details {
+        margin-top: 1.5rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 8px;
+        border-left: 4px solid #6366f1;
+    }
+
+    .skill-details h4 {
+        color: #6366f1;
+        margin-bottom: 0.5rem;
+    }
+
+    .skill-details p {
+        color: #64748b;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+
+    .proficiency {
+        text-align: left;
+    }
+
+    .proficiency span {
+        color: #1e293b;
+        font-weight: 500;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .proficiency-bar {
+        background: #e2e8f0;
+        height: 8px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .proficiency-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        border-radius: 10px;
+        transition: width 0.5s ease;
+    }
+</style>
